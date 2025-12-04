@@ -1,0 +1,319 @@
+#skills {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 5rem 2rem;
+    background: linear-gradient(135deg, #0A0A0A 0%, #1A1A1A 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+#skills::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.05) 0%, transparent 60%),
+                radial-gradient(circle at 100% 100%, rgba(212, 175, 55, 0.03) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.skillTitle {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-bottom: 1rem;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    animation: fadeInDown 0.8s ease-out;
+}
+
+.skillTitle::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+    border-radius: 2px;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.skillDesc {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.7);
+    text-align: center;
+    max-width: 700px;
+    line-height: 1.8;
+    margin-bottom: 4rem;
+    letter-spacing: 0.3px;
+    z-index: 2;
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.skillBars {
+    width: 100%;
+    max-width: 1200px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+    z-index: 2;
+    animation: fadeIn 0.8s ease-out 0.4s both;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.skillBar {
+    background: linear-gradient(135deg, rgba(26, 26, 26, 0.8) 0%, rgba(20, 20, 20, 0.8) 100%);
+    border: 1px solid rgba(212, 175, 55, 0.1);
+    border-radius: 16px;
+    padding: 2.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+}
+
+.skillBar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent,
+        rgba(212, 175, 55, 0.05),
+        transparent);
+    transition: left 0.6s ease;
+}
+
+.skillBar:hover::before {
+    left: 100%;
+}
+
+.skillBar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.skillBar:hover {
+    transform: translateY(-10px);
+    border-color: rgba(212, 175, 55, 0.4);
+    box-shadow: 0 15px 40px rgba(212, 175, 55, 0.2);
+}
+
+.skillBar:hover::after {
+    opacity: 1;
+}
+
+.skillBarImg {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+    margin-bottom: 1.5rem;
+    transition: all 0.4s ease;
+}
+
+.skillBar:hover .skillBarImg {
+    transform: scale(1.1) rotate(5deg);
+    filter: brightness(0) saturate(100%) invert(79%) sepia(25%) saturate(873%) hue-rotate(3deg) brightness(100%) contrast(100%);
+    drop-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+}
+
+.skillBarText {
+    width: 100%;
+}
+
+.skillBarText h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #FFFFFF;
+    margin-bottom: 1rem;
+    letter-spacing: 0.5px;
+    transition: color 0.3s ease;
+}
+
+.skillBar:hover .skillBarText h2 {
+    color: #D4AF37;
+}
+
+.skillBarText p {
+    font-size: 1rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.6;
+    letter-spacing: 0.3px;
+    transition: color 0.3s ease;
+}
+
+.skillBar:hover .skillBarText p {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Number indicator */
+.skillBar .number {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0.05) 100%);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #D4AF37;
+    transition: all 0.3s ease;
+}
+
+.skillBar:hover .number {
+    background: linear-gradient(135deg, #D4AF37 0%, #E0C570 100%);
+    color: #000000;
+    transform: rotate(360deg);
+}
+
+/* Responsive Design */
+@media screen and (max-width: 1024px) {
+    #skills {
+        padding: 4rem 2rem;
+    }
+
+    .skillBars {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    #skills {
+        padding: 3rem 1.5rem;
+    }
+
+    .skillTitle {
+        font-size: 2.5rem;
+    }
+
+    .skillDesc {
+        font-size: 1rem;
+        margin-bottom: 3rem;
+    }
+
+    .skillBars {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .skillBar {
+        padding: 2rem 1.5rem;
+    }
+
+    .skillBarImg {
+        width: 60px;
+        height: 60px;
+    }
+
+    .skillBarText h2 {
+        font-size: 1.3rem;
+    }
+
+    .skillBarText p {
+        font-size: 0.95rem;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    #skills {
+        padding: 2.5rem 1rem;
+    }
+
+    .skillTitle {
+        font-size: 2rem;
+    }
+
+    .skillDesc {
+        font-size: 0.95rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .skillBar {
+        padding: 1.8rem 1.2rem;
+    }
+
+    .skillBarImg {
+        width: 55px;
+        height: 55px;
+    }
+
+    .skillBarText h2 {
+        font-size: 1.2rem;
+    }
+
+    .skillBarText p {
+        font-size: 0.9rem;
+    }
+
+    .number {
+        width: 30px;
+        height: 30px;
+        font-size: 0.8rem;
+    }
+}
+
+/* Accessibility */
+.skillBar:focus-visible {
+    outline: 2px solid #D4AF37;
+    outline-offset: 3px;
+}

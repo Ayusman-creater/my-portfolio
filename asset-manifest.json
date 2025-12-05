@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/my-portfolio/static/css/main.decce2ff.css",
-    "main.js": "/my-portfolio/static/js/main.3aa496db.js",
+    "main.css": "/my-portfolio/static/css/main.a22f33ee.css",
+    "main.js": "/my-portfolio/static/js/main.0ed030ae.js",
     "static/media/ecommerce.png": "/my-portfolio/static/media/ecommerce.4d3881d26dabd942ad9c.png",
     "static/media/backend.png": "/my-portfolio/static/media/backend.bd2e1ec4686b4f77bda8.png",
     "static/media/Database.png": "/my-portfolio/static/media/Database.ca0f6822996cc233dc70.png",
@@ -15,11 +15,11 @@
     "static/media/fa-regular-400.woff2": "/my-portfolio/static/media/fa-regular-400.6f05ca9ab7b5345dbc07.woff2",
     "static/media/fa-v4compatibility.woff2": "/my-portfolio/static/media/fa-v4compatibility.e4340c52a50e727c6afa.woff2",
     "index.html": "/my-portfolio/index.html",
-    "main.decce2ff.css.map": "/my-portfolio/static/css/main.decce2ff.css.map",
-    "main.3aa496db.js.map": "/my-portfolio/static/js/main.3aa496db.js.map"
+    "main.a22f33ee.css.map": "/my-portfolio/static/css/main.a22f33ee.css.map",
+    "main.0ed030ae.js.map": "/my-portfolio/static/js/main.0ed030ae.js.map"
   },
   "entrypoints": [
-    "static/css/main.decce2ff.css",
-    "static/js/main.3aa496db.js"
+    "static/css/main.a22f33ee.css",
+    "static/js/main.0ed030ae.js"
   ]
 }

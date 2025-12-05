@@ -1,3 +1,7 @@
+/* ========================================
+   NAVBAR.CSS - Complete Responsive Styles
+   ======================================== */
+
 .navbar {
     height: 5rem;
     width: 100%;
@@ -36,12 +40,17 @@
     filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.3));
     transition: transform 0.3s ease, filter 0.3s ease;
     z-index: 1001;
+    cursor: pointer;
 }
 
 .logo:hover {
     transform: scale(1.05);
     filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.6));
 }
+
+/* ========================================
+   DESKTOP MENU STYLES
+   ======================================== */
 
 .desktopMenu {
     display: flex;
@@ -57,6 +66,7 @@
     position: relative;
     padding: 0.5rem 0;
     transition: all 0.3s ease;
+    text-decoration: none;
 }
 
 .desktopMenuListItem::before {
@@ -95,6 +105,7 @@
     overflow: hidden;
     transition: all 0.3s ease;
     box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+    text-decoration: none;
 }
 
 .desktopMenuBtn::before {
@@ -132,7 +143,10 @@
     filter: brightness(0);
 }
 
-/* Mobile Menu Styles */
+/* ========================================
+   MOBILE MENU STYLES
+   ======================================== */
+
 .mobileMenuBtn {
     display: none;
     background: none;
@@ -140,6 +154,19 @@
     cursor: pointer;
     padding: 0.5rem;
     z-index: 1001;
+    border-radius: 0.5rem;
+    transition: background 0.3s ease;
+    /* Larger touch target for mobile */
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.mobileMenuBtn:hover {
+    background: rgba(212, 175, 55, 0.1);
+}
+
+.mobileMenuBtn:active {
+    background: rgba(212, 175, 55, 0.2);
 }
 
 .menuIcon {
@@ -153,41 +180,96 @@
     transform: scale(1.1);
 }
 
+/* Close Button Styles */
+.closeBtn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    cursor: pointer;
+    padding: 0.6rem;
+    z-index: 1001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    /* Larger touch target */
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.closeBtn:hover {
+    background: rgba(212, 175, 55, 0.2);
+    transform: rotate(90deg);
+}
+
+.closeBtn:active {
+    background: rgba(212, 175, 55, 0.3);
+}
+
+.closeIcon {
+    height: 1.2rem;
+    width: 1.2rem;
+    filter: brightness(0) invert(1);
+    transition: transform 0.3s ease;
+}
+
+.closeBtn:hover .closeIcon {
+    transform: scale(1.1);
+}
+
 .mobileMenu {
     position: fixed;
     top: 0;
     right: -100%;
-    width: 70%;
-    max-width: 300px;
+    width: 75%;
+    max-width: 320px;
     height: 100vh;
+    height: 100dvh; /* Dynamic viewport height for mobile */
     background: rgba(13, 13, 13, 0.98);
     backdrop-filter: blur(20px);
-    display: flex;
+    display: none; /* Hidden by default */
     flex-direction: column;
-    padding: 6rem 2rem 2rem 2rem;
-    transition: right 0.3s ease-in-out;
+    padding: 4.5rem 2rem 2rem 2rem; /* Reduced top padding for close button */
+    transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     z-index: 1000;
     border-left: 1px solid rgba(212, 175, 55, 0.3);
+    box-shadow: -5px 0 20px rgba(0, 0, 0, 0.3);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
 }
 
 .mobileMenuOpen {
     right: 0;
+    display: flex !important; /* Show when open */
 }
 
 .mobileMenuListItem {
-    padding: 1.2rem 0;
+    padding: 1rem 1rem;
     color: #FFFFFF;
     font-weight: 500;
-    font-size: 1.1rem;
+    font-size: 1rem;
     cursor: pointer;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     transition: all 0.3s ease;
-    text-align: center;
+    text-align: left;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    /* Better touch target */
+    min-height: 48px;
 }
 
 .mobileMenuListItem:hover {
     color: #D4AF37;
-    transform: translateX(10px);
+    background: rgba(212, 175, 55, 0.05);
+    padding-left: 1.5rem;
+}
+
+.mobileMenuListItem:active {
+    background: rgba(212, 175, 55, 0.1);
 }
 
 .mobileContactBtn {
@@ -204,11 +286,19 @@
     margin-top: 2rem;
     transition: all 0.3s ease;
     box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+    /* Better touch target */
+    min-height: 48px;
+    font-size: 1rem;
 }
 
 .mobileContactBtn:hover {
     transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+}
+
+.mobileContactBtn:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
 }
 
 .mobileMenuImg {
@@ -225,25 +315,50 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.5);
+    height: 100dvh; /* Dynamic viewport height */
+    background: rgba(0, 0, 0, 0.6);
     backdrop-filter: blur(5px);
     z-index: 999;
+    animation: fadeIn 0.3s ease;
+    display: block;
 }
 
-/* Smooth scroll active state */
-.desktopMenuListItem.active,
-.mobileMenuListItem.active {
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* ========================================
+   ACTIVE MENU STATE
+   ======================================== */
+
+.desktopMenuListItem.activeMenu,
+.mobileMenuListItem.activeMenu {
     color: #D4AF37;
 }
 
-.desktopMenuListItem.active::before {
+.desktopMenuListItem.activeMenu::before {
     width: 100%;
 }
 
-/* Responsive Design */
+.mobileMenuListItem.activeMenu {
+    background: rgba(212, 175, 55, 0.1);
+    border-left: 3px solid #D4AF37;
+}
+
+/* ========================================
+   RESPONSIVE BREAKPOINTS
+   ======================================== */
+
+/* Tablet and Mobile - Show mobile menu */
 @media screen and (max-width: 768px) {
     .navbar {
         padding: 1rem 1.5rem;
+        height: 4.5rem;
     }
     
     .desktopMenu {
@@ -255,31 +370,150 @@
     }
     
     .mobileMenuBtn {
-        display: block;
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
 }
 
+/* Desktop - Hide mobile menu */
 @media screen and (min-width: 769px) {
     .mobileMenu,
     .mobileMenuBtn,
-    .menuOverlay {
-        display: none;
+    .menuOverlay,
+    .closeBtn {
+        display: none !important;
     }
 }
 
-/* Additional small screen adjustments */
+/* Mobile - Show mobile menu button */
+@media screen and (max-width: 768px) {
+    .mobileMenu {
+        display: none; /* Hidden by default on mobile too */
+    }
+    
+    .mobileMenuOpen {
+        display: flex !important; /* Only show when menu is open */
+    }
+}
+
+/* Small Mobile Devices */
 @media screen and (max-width: 480px) {
     .navbar {
-        padding: 1rem;
+        padding: 0.8rem 1rem;
+        height: 4rem;
+    }
+    
+    .logo {
+        height: 2.5rem;
+        width: 3.5rem;
     }
     
     .mobileMenu {
         width: 85%;
-        padding: 5rem 1.5rem 2rem 1.5rem;
+        max-width: 280px;
+        padding: 4rem 1.5rem 2rem 1.5rem;
     }
     
     .mobileMenuListItem {
-        font-size: 1rem;
-        padding: 1rem 0;
+        font-size: 0.95rem;
+        padding: 0.9rem 0.8rem;
+    }
+
+    .closeBtn {
+        top: 0.8rem;
+        right: 0.8rem;
+        min-width: 40px;
+        min-height: 40px;
+        padding: 0.5rem;
+    }
+    
+    .closeIcon {
+        height: 1.1rem;
+        width: 1.1rem;
+    }
+
+    .mobileContactBtn {
+        padding: 0.9rem 1.2rem;
+        font-size: 0.95rem;
+    }
+}
+
+/* Very Small Mobile Devices */
+@media screen and (max-width: 360px) {
+    .navbar {
+        padding: 0.8rem;
+    }
+    
+    .logo {
+        height: 2.2rem;
+        width: 3rem;
+    }
+
+    .mobileMenu {
+        width: 90%;
+        padding: 3.8rem 1.2rem 1.5rem 1.2rem;
+    }
+
+    .mobileMenuListItem {
+        font-size: 0.9rem;
+        padding: 0.8rem 0.6rem;
+    }
+
+    .mobileContactBtn {
+        padding: 0.8rem 1rem;
+        font-size: 0.9rem;
+        margin-top: 1.5rem;
+    }
+
+    .menuIcon {
+        height: 1.6rem;
+        width: 1.6rem;
+    }
+
+    .closeIcon {
+        height: 1rem;
+        width: 1rem;
+    }
+    
+    .closeBtn {
+        top: 0.7rem;
+        right: 0.7rem;
+        min-width: 38px;
+        min-height: 38px;
+        padding: 0.4rem;
+    }
+}
+
+/* Landscape Mode on Mobile */
+@media screen and (max-width: 768px) and (orientation: landscape) {
+    .navbar {
+        height: 3.5rem;
+        padding: 0.5rem 1.5rem;
+    }
+
+    .logo {
+        height: 2.2rem;
+        width: 3rem;
+    }
+
+    .mobileMenu {
+        padding: 3.5rem 1.5rem 1rem 1.5rem;
+        overflow-y: auto;
+    }
+
+    .mobileMenuListItem {
+        padding: 0.7rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    .mobileContactBtn {
+        margin-top: 1rem;
+        padding: 0.7rem 1.2rem;
+    }
+
+    .closeBtn {
+        top: 0.7rem;
+        right: 1rem;
     }
 }

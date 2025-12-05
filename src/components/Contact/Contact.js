@@ -14,11 +14,25 @@ const Contact = () => {
   const sendEmail = (e) => {
     e.preventDefault();
 
-    // Show loading alert
+    // Show loading alert with mobile-responsive config
     Swal.fire({
       title: 'Sending...',
       html: 'Please wait while we send your message',
       allowOutsideClick: false,
+      width: 'auto',
+      padding: '1rem',
+      customClass: {
+        popup: 'swal-popup',
+        title: 'swal-title',
+        htmlContainer: 'swal-html',
+        confirmButton: 'swal-button'
+      },
+      showClass: {
+        popup: 'animate__animated animate__fadeInDown animate__faster'
+      },
+      hideClass: {
+        popup: 'animate__animated animate__fadeOutUp animate__faster'
+      },
       didOpen: () => {
         Swal.showLoading();
       }
@@ -32,7 +46,7 @@ const Contact = () => {
       )
       .then(
         () => {
-          // Success alert
+          // Success alert with mobile-responsive config
           Swal.fire({
             icon: 'success',
             title: 'Message Sent!',
@@ -40,12 +54,27 @@ const Contact = () => {
             confirmButtonColor: '#D4AF37',
             background: '#1A1A1A',
             color: '#FFFFFF',
-            iconColor: '#D4AF37'
+            iconColor: '#D4AF37',
+            width: 'auto',
+            padding: '1rem',
+            customClass: {
+              popup: 'swal-popup',
+              title: 'swal-title',
+              htmlContainer: 'swal-html',
+              confirmButton: 'swal-button',
+              icon: 'swal-icon'
+            },
+            showClass: {
+              popup: 'animate__animated animate__fadeInDown animate__faster'
+            },
+            hideClass: {
+              popup: 'animate__animated animate__fadeOutUp animate__faster'
+            }
           });
           form.current.reset();
         },
         (error) => {
-          // Error alert
+          // Error alert with mobile-responsive config
           Swal.fire({
             icon: 'error',
             title: 'Oops...',
@@ -53,7 +82,22 @@ const Contact = () => {
             footer: `Error: ${error.text}`,
             confirmButtonColor: '#D4AF37',
             background: '#1A1A1A',
-            color: '#FFFFFF'
+            color: '#FFFFFF',
+            width: 'auto',
+            padding: '1rem',
+            customClass: {
+              popup: 'swal-popup',
+              title: 'swal-title',
+              htmlContainer: 'swal-html',
+              confirmButton: 'swal-button',
+              icon: 'swal-icon'
+            },
+            showClass: {
+              popup: 'animate__animated animate__fadeInDown animate__faster'
+            },
+            hideClass: {
+              popup: 'animate__animated animate__fadeOutUp animate__faster'
+            }
           });
           console.error("FAILED...", error);
         }
@@ -61,7 +105,7 @@ const Contact = () => {
   };
 
   return (
-    <section className="contactPage">
+    <section id="client" className="contactPage">
       {/* ====== CLIENTS SECTION ====== */}
       <div className="clients">
         <h1 className="contactPageTitle">My Clients</h1>
@@ -85,11 +129,7 @@ const Contact = () => {
             alt='Microsoft' 
             className="clientImg" 
           />
-          <img 
-            src='https://upload.wikimedia.org/wikipedia/commons/b/b1/Meta_Platforms_Inc._logo.svg' 
-            alt='Meta' 
-            className="clientImg" 
-          />
+          
           <img 
             src='https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg' 
             alt='IBM' 
